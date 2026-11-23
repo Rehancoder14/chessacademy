@@ -11,6 +11,10 @@ export const metadata: Metadata = {
   },
   description:
     "Kingslayer Chess Academy in Satara for kids, beginners and competitive players. Learn chess with coaches Aniket Bapat and Apurv Deshmukh near Sayali Hotel, Powai Naka.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
   keywords: [
     "chess",
     "Chess academy",

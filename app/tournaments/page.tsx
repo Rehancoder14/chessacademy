@@ -119,41 +119,6 @@ export default function TournamentsPage() {
           </article>
         </section>
 
-        <section aria-labelledby="tournament-gallery" className="mt-14">
-          <div className="mb-6 max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-700">
-              Tournament conducted on 21st and 22nd November 2026
-            </p>
-            <h2 id="tournament-gallery" className="mt-2 text-3xl font-black">
-              Tournament photo gallery
-            </h2>
-            <p className="mt-3 leading-7 text-zinc-700">
-              Photos from the tournament weekend, including the Blitz tournament.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {tournamentPhotos.map((photo, index) => (
-              <figure
-                key={photo.src}
-                className="overflow-hidden border border-black/10 bg-white shadow-sm"
-              >
-                <div className="relative aspect-[4/3] bg-zinc-200">
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition duration-300 hover:scale-105"
-                  />
-                </div>
-                <figcaption className="px-3 py-2 text-sm font-semibold text-zinc-700">
-                  Tournament · Photo {index + 1}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-
         <section aria-labelledby="blitz-tournament" className="mt-16">
           <div className="mb-6">
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-700">
@@ -218,6 +183,41 @@ export default function TournamentsPage() {
               </p>
             </div>
           </article>
+        </section>
+
+        <section aria-labelledby="tournament-gallery" className="mt-14">
+          <div className="mb-6 max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-700">
+              Tournament conducted on 21st and 22nd November 2026
+            </p>
+            <h2 id="tournament-gallery" className="mt-2 text-3xl font-black">
+              Tournament photo gallery
+            </h2>
+            <p className="mt-3 leading-7 text-zinc-700">
+              Photos from the tournament weekend, including the Blitz tournament.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {tournamentPhotos.map((photo, index) => (
+              <figure
+                key={photo.src}
+                className="overflow-hidden border border-black/10 bg-white shadow-sm"
+              >
+                <div className="relative aspect-[4/3] bg-zinc-200">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition duration-300 hover:scale-105"
+                  />
+                </div>
+                <figcaption className="px-3 py-2 text-sm font-semibold text-zinc-700">
+                  Tournament · Photo {index + 1}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
         <section aria-labelledby="tournament-results" className="mt-16">
