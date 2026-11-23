@@ -4,11 +4,34 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "Chess Tournaments in Satara",
   description:
-    "Discover upcoming semi-classical chess tournaments hosted by Kingslayer Chess Club in Satara.",
+    "Explore tournament details and photo highlights from Kingslayer Chess Club in Satara.",
   alternates: {
     canonical: "/tournaments",
   },
 };
+
+const tournamentPhotos = Array.from({ length: 8 }, (_, index) => ({
+  src: `/tmt_1/${index + 1}.jpeg`,
+  alt: `Players and moments from the tournament, photo ${index + 1}`,
+}));
+
+const tournamentResults = [
+  {
+    name: "U14 Tournament",
+    detail: "21 November 2026 · Under-14",
+    href: "https://s3.chess-results.com/tnr1546628.aspx?lan=1&art=0&SNode=S0",
+  },
+  {
+    name: "Rapid Tournament",
+    detail: "View the rapid tournament standings",
+    href: "https://s1.chess-results.com/tnr1547441.aspx?lan=1&art=0&SNode=S0",
+  },
+  {
+    name: "Blitz Tournament",
+    detail: "22 November 2026 · Open",
+    href: "https://s3.chess-results.com/tnr1548395.aspx?lan=1&SNode=S0",
+  },
+];
 
 export default function TournamentsPage() {
   return (
@@ -19,21 +42,21 @@ export default function TournamentsPage() {
             Hosted by Kingslayer Chess Club
           </p>
           <h1 className="mt-4 text-4xl font-black sm:text-5xl">
-            Play your next tournament.
+            Tournament details &amp; highlights.
           </h1>
           <p className="mt-4 text-lg leading-8 text-zinc-700">
-            Meet the local chess community, challenge yourself over the board
-            and make every move matter.
+            The tournament was conducted on 21st and 22nd November 2026, with
+            the Blitz tournament included on 22nd November.
           </p>
         </div>
 
         <section aria-labelledby="upcoming-tournaments" className="mt-10">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2 id="upcoming-tournaments" className="text-2xl font-black">
-              Upcoming tournament
+              TMT tournament weekend
             </h2>
             <span className="border border-amber-500/40 bg-amber-300/30 px-3 py-1 text-xs font-black uppercase tracking-wide">
-              Registration open
+              21–22 November 2026
             </span>
           </div>
           <article className="grid overflow-hidden border border-black/10 bg-zinc-950 text-white shadow-[10px_10px_0_rgba(24,24,27,.12)] md:grid-cols-[.8fr_1.2fr]">
@@ -57,12 +80,12 @@ export default function TournamentsPage() {
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <div className="border border-white/15 bg-white/5 p-4">
                   <p className="text-sm font-bold text-amber-300">21 November</p>
-                  <p className="mt-1 text-lg font-black">U14 · 1st TMT</p>
+                  <p className="mt-1 text-lg font-black">U14 Tournament</p>
                   <p className="mt-1 text-sm text-zinc-400">30 players · 5 rounds</p>
                 </div>
                 <div className="border border-white/15 bg-white/5 p-4">
                   <p className="text-sm font-bold text-amber-300">22 November</p>
-                  <p className="mt-1 text-lg font-black">Open · 2nd TMT</p>
+                  <p className="mt-1 text-lg font-black">Open Tournament</p>
                   <p className="mt-1 text-sm text-zinc-400">30 players · 5 rounds</p>
                 </div>
               </div>
@@ -90,10 +113,156 @@ export default function TournamentsPage() {
                 href="tel:+918390237763"
                 className="mt-6 inline-flex min-h-12 items-center justify-center bg-amber-300 px-5 font-black text-black transition hover:bg-white focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-amber-300"
               >
-                Call to register · 83902 37763
+                Call the club · 83902 37763
               </a>
             </div>
           </article>
+        </section>
+
+        <section aria-labelledby="tournament-gallery" className="mt-14">
+          <div className="mb-6 max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-700">
+              Tournament conducted on 21st and 22nd November 2026
+            </p>
+            <h2 id="tournament-gallery" className="mt-2 text-3xl font-black">
+              Tournament photo gallery
+            </h2>
+            <p className="mt-3 leading-7 text-zinc-700">
+              Photos from the tournament weekend, including the Blitz tournament.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {tournamentPhotos.map((photo, index) => (
+              <figure
+                key={photo.src}
+                className="overflow-hidden border border-black/10 bg-white shadow-sm"
+              >
+                <div className="relative aspect-[4/3] bg-zinc-200">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition duration-300 hover:scale-105"
+                  />
+                </div>
+                <figcaption className="px-3 py-2 text-sm font-semibold text-zinc-700">
+                  Tournament · Photo {index + 1}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="blitz-tournament" className="mt-16">
+          <div className="mb-6">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-700">
+              Kingslayers Chess Club
+            </p>
+            <h2 id="blitz-tournament" className="mt-2 text-3xl font-black">
+              Blitz tournament
+            </h2>
+          </div>
+          <article className="grid overflow-hidden border border-black/10 bg-zinc-950 text-white shadow-[10px_10px_0_rgba(24,24,27,.12)] md:grid-cols-[.8fr_1.2fr]">
+            <div className="relative min-h-96 bg-black">
+              <Image
+                src="/tmt_1_b.jpeg"
+                alt="Blitz tournament poster showing the date, venue, entry fee, and prize structure"
+                width={1024}
+                height={1536}
+                className="h-full w-full object-contain"
+                sizes="(max-width: 768px) 100vw, 35vw"
+              />
+            </div>
+            <div className="p-6 sm:p-8">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-300">
+                Open category · Blitz format
+              </p>
+              <p className="mt-3 text-2xl font-black">22nd November 2026</p>
+              <dl className="mt-6 grid gap-x-4 gap-y-4 border-t border-white/15 pt-5 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="font-bold text-white">First round</dt>
+                  <dd className="mt-1 text-zinc-400">5:30 PM</dd>
+                </div>
+                <div>
+                  <dt className="font-bold text-white">Entry fee</dt>
+                  <dd className="mt-1 text-zinc-400">₹150</dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="font-bold text-white">Venue</dt>
+                  <dd className="mt-1 text-zinc-400">
+                    Balaji Prestige, 3rd Floor, near Sayali Hotel, Powai Naka,
+                    Satara (AC Hall)
+                  </dd>
+                </div>
+              </dl>
+              <div className="mt-6 border-t border-white/15 pt-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-lg font-black">Prize structure</h3>
+                  <p className="font-bold text-amber-300">₹5,000 total</p>
+                </div>
+                <ul className="mt-3 grid gap-x-6 gap-y-2 text-sm text-zinc-300 sm:grid-cols-2">
+                  <li>1st place · ₹1,500</li>
+                  <li>2nd place · ₹1,000</li>
+                  <li>3rd place · ₹750</li>
+                  <li>4th place · ₹500</li>
+                  <li>5th place · ₹250</li>
+                  <li>Best Woman · ₹250</li>
+                  <li>Best KSCC · ₹250</li>
+                  <li>Best Under-14 · ₹250</li>
+                  <li>Best Unrated · ₹250</li>
+                </ul>
+              </div>
+              <p className="mt-6 border-t border-white/15 pt-5 text-sm text-zinc-400">
+                Open to all chess enthusiasts.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <section aria-labelledby="tournament-results" className="mt-16">
+          <div className="mb-6 max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-700">
+              Official standings
+            </p>
+            <h2 id="tournament-results" className="mt-2 text-3xl font-black">
+              Tournament results
+            </h2>
+            <p className="mt-3 leading-7 text-zinc-700">
+              Choose an event to view its results on Chess-Results.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {tournamentResults.map((result) => (
+              <a
+                key={result.name}
+                href={result.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${result.name} results on Chess-Results (opens in a new tab)`}
+                className="group flex min-h-48 flex-col border border-black/10 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-amber-400 hover:shadow-[8px_8px_0_rgba(251,191,36,.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500"
+              >
+                <span className="text-xs font-black uppercase tracking-[0.16em] text-zinc-500">
+                  Chess-Results
+                </span>
+                <span className="mt-4 flex items-center justify-between gap-3 text-xl font-black">
+                  {result.name}
+                  <span
+                    aria-hidden="true"
+                    className="text-2xl text-amber-600 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  >
+                    ↗
+                  </span>
+                </span>
+                <span className="mt-2 text-sm leading-6 text-zinc-600">
+                  {result.detail}
+                </span>
+                <span className="mt-auto pt-5 text-sm font-bold text-amber-800">
+                  View results
+                </span>
+              </a>
+            ))}
+          </div>
         </section>
       </div>
     </section>
