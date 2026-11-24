@@ -53,7 +53,7 @@ export default function TournamentsPage() {
         <section aria-labelledby="upcoming-tournaments" className="mt-10">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2 id="upcoming-tournaments" className="text-2xl font-black">
-              TMT tournament weekend
+              1st KSCC Semi Classical One Day U14/Open tournament
             </h2>
             <span className="border border-amber-500/40 bg-amber-300/30 px-3 py-1 text-xs font-black uppercase tracking-wide">
               21–22 November 2026
