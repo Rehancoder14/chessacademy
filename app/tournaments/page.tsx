@@ -207,7 +207,7 @@ export default function TournamentsPage() {
           <article className="grid overflow-hidden border border-black/10 bg-zinc-950 text-white shadow-[10px_10px_0_rgba(24,24,27,.12)] md:grid-cols-[.8fr_1.2fr]">
             <div className="relative min-h-96 bg-black">
               <SafeImage
-                src="/tmt_1_b.jpeg"
+                src="https://images.kingslayerchessclub.in/storage/tmt_1/tmt_1_b.jpeg"
                 alt="Blitz tournament poster showing the date, venue, entry fee, and prize structure"
                 loading="eager"
                 width={1024}
