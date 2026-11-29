@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     "satara district chess association",
     "apurv deshmukh",
     "aniket bapat",
+    "chess tournament",
   ],
   alternates: {
     canonical: "/",
