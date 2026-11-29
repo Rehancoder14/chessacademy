@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import SafeImage from "../components/safe-image";
 
 export const metadata: Metadata = {
   title: "Chess Tournaments in Satara",
@@ -62,9 +62,10 @@ export default function TournamentsPage() {
           </div>
           <article className="grid overflow-hidden border border-black/10 bg-zinc-950 text-white shadow-[10px_10px_0_rgba(24,24,27,.12)] md:grid-cols-[.8fr_1.2fr]">
             <div className="relative min-h-80 bg-black sm:min-h-96">
-              <Image
-                src="/tmt2.jpeg"
+              <SafeImage
+                src="https://images.kingslayerchessclub.in/storage/tmt_2/tmt2.jpeg"
                 alt="Upcoming Kingslayers Chess Club tournament brochure"
+                fallbackSrc="/tmt2.jpeg"
                 width={1024}
                 height={1536}
                 className="h-full w-full object-contain"
@@ -136,8 +137,8 @@ export default function TournamentsPage() {
           </div>
           <article className="grid overflow-hidden border border-black/10 bg-zinc-950 text-white shadow-[10px_10px_0_rgba(24,24,27,.12)] md:grid-cols-[.8fr_1.2fr]">
             <div className="relative min-h-80 bg-black sm:min-h-96">
-              <Image
-                src="/tmt1.jpeg"
+              <SafeImage
+                src="https://images.kingslayerchessclub.in/storage/tmt_1/tmt1.jpeg"
                 alt="Kingslayers Chess Club semi-classical one day tournament brochure"
                 width={1024}
                 height={1536}
@@ -205,9 +206,10 @@ export default function TournamentsPage() {
           </div>
           <article className="grid overflow-hidden border border-black/10 bg-zinc-950 text-white shadow-[10px_10px_0_rgba(24,24,27,.12)] md:grid-cols-[.8fr_1.2fr]">
             <div className="relative min-h-96 bg-black">
-              <Image
+              <SafeImage
                 src="/tmt_1_b.jpeg"
                 alt="Blitz tournament poster showing the date, venue, entry fee, and prize structure"
+                loading="eager"
                 width={1024}
                 height={1536}
                 className="h-full w-full object-contain"
@@ -279,7 +281,7 @@ export default function TournamentsPage() {
                 className="overflow-hidden border border-black/10 bg-white shadow-sm"
               >
                 <div className="relative aspect-[4/3] bg-zinc-200">
-                  <Image
+                  <SafeImage
                     src={photo.src}
                     alt={photo.alt}
                     fill

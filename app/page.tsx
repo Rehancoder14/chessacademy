@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SafeImage from "./components/safe-image";
 import EnquiryForm from "./EnquiryForm";
 
 const phoneNumbers = [
@@ -163,7 +163,7 @@ export default function Home() {
       />
       <section className="relative isolate overflow-hidden bg-black text-white">
         <div className="absolute inset-0 -z-10">
-          <Image
+          <SafeImage
             src="/chess-3d-hero.jpg"
             alt="Black and white 3D chess pieces on a chess board"
             fill
@@ -183,9 +183,10 @@ export default function Home() {
           <div className="hero-copy max-w-3xl">
             <div className="mb-6 inline-flex items-center gap-4 border border-white/20 bg-black/45 px-4 py-3 shadow-[8px_8px_0_rgba(255,255,255,.10)] backdrop-blur">
               <span className="brand-mark brand-mark-large">
-                <Image
+                <SafeImage
                   src="/logo.png"
                   alt="Kingslayer Chess Academy logo"
+                  loading="eager"
                   width={72}
                   height={72}
                   className="h-auto w-16 object-contain"
@@ -592,7 +593,7 @@ function ChessBoardStage() {
       <div className="relative h-107.5">
         <div className="absolute left-1/2 top-8 z-10 -translate-x-1/2">
           <span className="brand-mark brand-mark-stage">
-            <Image
+            <SafeImage
               src="/logo.png"
               alt="Kingslayer Chess Academy emblem"
               width={112}
