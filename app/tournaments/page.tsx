@@ -44,17 +44,92 @@ export default function TournamentsPage() {
           <h1 className="mt-4 text-4xl font-black sm:text-5xl">
             Tournament details &amp; highlights.
           </h1>
-          <p className="mt-4 text-lg leading-8 text-zinc-700">
-            The tournament was conducted on 21st and 22nd November 2026, with
-            the Blitz tournament included on 22nd November.
-          </p>
         </div>
+
+        <section aria-labelledby="upcoming-tournament" className="mt-10">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-700">
+                Upcoming tournament
+              </p>
+              <h2 id="upcoming-tournament" className="mt-2 text-2xl font-black">
+                2nd KSCC Semi Classical One Day U17/Open tournament
+              </h2>
+            </div>
+            <span className="border border-amber-500/40 bg-amber-300/30 px-3 py-1 text-xs font-black uppercase tracking-wide">
+              25–27 December 2026
+            </span>
+          </div>
+          <article className="grid overflow-hidden border border-black/10 bg-zinc-950 text-white shadow-[10px_10px_0_rgba(24,24,27,.12)] md:grid-cols-[.8fr_1.2fr]">
+            <div className="relative min-h-80 bg-black sm:min-h-96">
+              <Image
+                src="/tmt2.jpeg"
+                alt="Upcoming Kingslayers Chess Club tournament brochure"
+                width={1024}
+                height={1536}
+                className="h-full w-full object-contain"
+                sizes="(max-width: 768px) 100vw, 35vw"
+              />
+            </div>
+            <div className="flex flex-col p-6 sm:p-8">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-300">
+                Semi-classical · Satara
+              </p>
+              <h3 className="mt-3 text-2xl font-black sm:text-3xl">
+                One day tournaments
+              </h3>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <div className="border border-white/15 bg-white/5 p-4">
+                  <p className="text-sm font-bold text-amber-300">25 December</p>
+                  <p className="mt-1 text-lg font-black">U17 Tournament</p>
+                  <p className="mt-1 text-sm text-zinc-400">30 players · 5 rounds</p>
+                </div>
+                <div className="border border-white/15 bg-white/5 p-4">
+                  <p className="text-sm font-bold text-amber-300">27 December</p>
+                  <p className="mt-1 text-lg font-black">Open Tournament</p>
+                  <p className="mt-1 text-sm text-zinc-400">30 players · 5 rounds</p>
+                </div>
+              </div>
+              <dl className="mt-5 grid gap-x-4 gap-y-3 border-t border-white/15 pt-5 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="font-bold text-white">First round</dt>
+                  <dd className="mt-1 text-zinc-400">9:30 AM</dd>
+                </div>
+                <div>
+                  <dt className="font-bold text-white">Open time control</dt>
+                  <dd className="mt-1 text-zinc-400">25 + 10</dd>
+                </div>
+                <div>
+                  <dt className="font-bold text-white">Venue</dt>
+                  <dd className="mt-1 text-zinc-400">
+                    Balaji Prestige, 3rd Floor, Powai Naka, Satara
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-bold text-white">Entry fee</dt>
+                  <dd className="mt-1 text-zinc-400">₹400 · KSCC members ₹360</dd>
+                </div>
+              </dl>
+              <a
+                href="tel:+918390237763"
+                className="mt-6 inline-flex min-h-12 items-center justify-center bg-amber-300 px-5 font-black text-black transition hover:bg-white focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+              >
+                Call the club · 83902 37763
+              </a>
+            </div>
+          </article>
+        </section>
 
         <section aria-labelledby="upcoming-tournaments" className="mt-10">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <h2 id="upcoming-tournaments" className="text-2xl font-black">
-              1st KSCC Semi Classical One Day U14/Open tournament
-            </h2>
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-700">
+                Past tournament
+              </p>
+              <h2 id="upcoming-tournaments" className="mt-2 text-2xl font-black">
+                1st KSCC Semi Classical One Day U14/Open tournament
+              </h2>
+            </div>
             <span className="border border-amber-500/40 bg-amber-300/30 px-3 py-1 text-xs font-black uppercase tracking-wide">
               21–22 November 2026
             </span>
@@ -122,7 +197,7 @@ export default function TournamentsPage() {
         <section aria-labelledby="blitz-tournament" className="mt-16">
           <div className="mb-6">
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-700">
-              Kingslayers Chess Club
+              Past tournament · Kingslayers Chess Club
             </p>
             <h2 id="blitz-tournament" className="mt-2 text-3xl font-black">
               Blitz tournament
