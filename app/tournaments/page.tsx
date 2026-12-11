@@ -121,6 +121,74 @@ export default function TournamentsPage() {
           </article>
         </section>
 
+        <section aria-labelledby="chess-camp" className="mt-10">
+          <div className="mb-5">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-700">
+              Upcoming event
+            </p>
+            <h2 id="chess-camp" className="mt-2 text-2xl font-black">
+              Chess camp registration open
+            </h2>
+          </div>
+          <article className="grid overflow-hidden border border-black/10 bg-zinc-950 text-white shadow-[10px_10px_0_rgba(24,24,27,.12)] md:grid-cols-[.8fr_1.2fr]">
+            <div className="relative min-h-80 bg-black sm:min-h-96">
+              <SafeImage
+                src="https://images.kingslayerchessclub.in/storage/tmt_2/camp.jpeg"
+                alt="Kingslayer Chess Club chess camp registration poster"
+                width={1024}
+                height={1536}
+                className="h-full w-full object-contain"
+                sizes="(max-width: 768px) 100vw, 35vw"
+              />
+            </div>
+            <div className="flex flex-col p-6 sm:p-8">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-300">
+                Kingslayer Chess Club
+              </p>
+              <p className="mt-3 text-2xl font-black sm:text-3xl">
+                Chess Camp
+              </p>
+              <dl className="mt-6 grid gap-x-4 gap-y-4 border-t border-white/15 pt-5 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="font-bold text-white">Date</dt>
+                  <dd className="mt-1 text-zinc-400">26 December 2026</dd>
+                </div>
+                <div>
+                  <dt className="font-bold text-white">Registration</dt>
+                  <dd className="mt-1 text-zinc-400">Through WhatsApp only</dd>
+                </div>
+              </dl>
+              <p className="mt-6 border-t border-white/15 pt-5 text-sm leading-6 text-zinc-300">
+                <span className="font-bold text-amber-300">Special offer:</span>{" "}
+                Get an extra 10% discount when you register for all 3 events.
+              </p>
+              <div className="mt-6 border-t border-white/15 pt-5">
+                <p className="text-sm font-bold text-white">
+                  Enquiries &amp; registration
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <a
+                    href="https://wa.me/918390237763?text=Hi%2C%20I%27d%20like%20to%20register%20for%20the%20chess%20camp%20on%2026%20December%202026."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center justify-center bg-amber-300 px-5 font-black text-black transition hover:bg-white focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+                  >
+                    Aniket Bapat · 8390237763
+                  </a>
+                  <a
+                    href="https://wa.me/917397941495?text=Hi%2C%20I%27d%20like%20to%20register%20for%20the%20chess%20camp%20on%2026%20December%202026."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center justify-center border border-white/30 px-5 font-black text-white transition hover:border-amber-300 hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+                  >
+                    Rehan Mahat · 7397941495
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
         <section aria-labelledby="upcoming-tournaments" className="mt-10">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div>
